@@ -1,3 +1,26 @@
+const THEME_KEY = "reading-list-theme";
+
+function getTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function setTheme(theme) {
+  var isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  localStorage.setItem(THEME_KEY, theme);
+
+  var toggle = document.getElementById("theme-toggle");
+  toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  toggle.querySelector(".theme-toggle__icon").textContent = isDark ? "☀" : "☾";
+  toggle.querySelector(".theme-toggle__label").textContent = isDark ? "Light mode" : "Dark mode";
+}
+
+document.getElementById("theme-toggle").addEventListener("click", function () {
+  setTheme(getTheme() === "dark" ? "light" : "dark");
+});
+
+setTheme(getTheme());
+
 const shelves = {
   want: [
     { title: "Piranesi", author: "Susanna Clarke", note: "A house of tides. Waiting for a quiet weekend." },
