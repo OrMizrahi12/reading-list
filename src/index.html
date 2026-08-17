@@ -20,7 +20,7 @@
     </button>
     <p class="eyebrow">On the nightstand</p>
     <h1>Reading list</h1>
-    <p class="lede">Want, reading, finished — a private shelf, not a social feed.</p>
+    <p class="lede">Want, reading, finished, lent — a private shelf, not a social feed.</p>
     <label class="search" for="book-search">
       <span class="visually-hidden">Search books</span>
       <input type="search" id="book-search" class="search__input" placeholder="Search by title or author…" autocomplete="off" spellcheck="false">
@@ -33,6 +33,7 @@
         <option value="want">Want</option>
         <option value="reading">Reading</option>
         <option value="finished">Finished</option>
+        <option value="lent">Lent</option>
       </select>
       <button type="submit" class="add-book__submit">Add</button>
     </form>
@@ -49,6 +50,10 @@
     <section id="finished">
       <h2>Finished <span class="shelf-count" id="finished-count"></span></h2>
       <ul id="finished-list"></ul>
+    </section>
+    <section id="lent">
+      <h2>Lent <span class="shelf-count" id="lent-count"></span></h2>
+      <ul id="lent-list"></ul>
     </section>
   </main>
   <script src="app.js"></script>
