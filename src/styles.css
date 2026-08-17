@@ -7,6 +7,7 @@
   --want: #6b4f3a;
   --reading: #2f4a3a;
   --finished: #3a3f55;
+  --lent: #5a4a3a;
   --toggle-bg: #ebe4d8;
   --toggle-border: #d7cfc3;
   --toggle-hover: #e0d8cb;
@@ -21,6 +22,7 @@
   --want: #c4a484;
   --reading: #8fb89a;
   --finished: #a3aac4;
+  --lent: #b8a088;
   --toggle-bg: #38312b;
   --toggle-border: #4a423a;
   --toggle-hover: #433b34;
@@ -138,6 +140,7 @@ h2 { margin: 0 0 0.8rem; font-size: 1.15rem; }
 #want h2 { color: var(--want); }
 #reading h2 { color: var(--reading); }
 #finished h2 { color: var(--finished); }
+#lent h2 { color: var(--lent); }
 .shelf-count {
   font-weight: 400;
   font-variant-numeric: tabular-nums;

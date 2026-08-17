@@ -1,6 +1,6 @@
 const THEME_KEY = "reading-list-theme";
 const SHELVES_KEY = "reading-list-shelves";
-const SHELF_IDS = ["want", "reading", "finished"];
+const SHELF_IDS = ["want", "reading", "finished", "lent"];
 
 function getTheme() {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -27,7 +27,6 @@ const DEFAULT_SHELVES = {
   want: [
     { title: "The Ministry for the Future", author: "Kim Stanley Robinson", note: "Climate policy as a novel, recommended by Maya." },
     { title: "Tomorrow, and Tomorrow, and Tomorrow", author: "Gabrielle Zevin", note: "Games, friendship, a long collaboration." },
-    { title: "Circe", author: "Madeline Miller", note: "The witch of Aiaia, on her own terms." },
     { title: "The Dispossessed", author: "Ursula K. Le Guin", note: "GET /search.json — 1974; Ursula after The Left Hand of Darkness; anarchy and reciprocity on Want." }
   ],
   reading: [
@@ -39,6 +38,9 @@ const DEFAULT_SHELVES = {
     { title: "Project Hail Mary", author: "Andy Weir", note: "Read on the train. Could not put it down." },
     { title: "The Overstory", author: "Richard Powers", note: "Finished last winter. The trees stayed with me." },
     { title: "The Left Hand of Darkness", author: "Ursula K. Le Guin", note: "Trust built slowly across the ice still sits with me." }
+  ],
+  lent: [
+    { title: "Circe", author: "Madeline Miller", note: "Lent it to Maya." }
   ]
 };
 
@@ -72,7 +74,7 @@ function loadShelves() {
     }
 
     var parsed = JSON.parse(raw);
-    if (!parsed.want || !parsed.reading || !parsed.finished) {
+    if (!parsed.want || !parsed.reading || !parsed.finished || !parsed.lent) {
       return cloneDefaultShelves();
     }
 
@@ -196,6 +198,7 @@ function renderAll(query) {
   renderShelf("want", shelves.want, query);
   renderShelf("reading", shelves.reading, query);
   renderShelf("finished", shelves.finished, query);
+  renderShelf("lent", shelves.lent, query);
 }
 
 document.getElementById("add-book-form").addEventListener("submit", function (event) {
