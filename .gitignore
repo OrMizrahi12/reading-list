@@ -1,0 +1,4 @@
+node_modules/
+.tmp-shelf-*
+.playwright-cli/
+reading-list-backup.zip

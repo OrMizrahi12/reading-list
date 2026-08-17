@@ -1,0 +1,35 @@
+---
+description: Conventions for adding and editing books on this personal reading shelf
+alwaysApply: true
+---
+
+# Living Shelf
+
+This project is my personal reading shelf — three piles: **Want**, **Reading**, and **Finished**. Treat shelf data as real and current, not a demo.
+
+## Book shape
+
+Each book has exactly these fields: `title`, `author`, `note`, and a shelf (`want`, `reading`, or `finished`). Do not add ratings, stars, finished dates, tags, or any other fields.
+
+## Adding a book
+
+- Default shelf is **Want** unless I name another shelf (Reading, Finished, or `reading` / `finished`).
+- **Author** format: First Last (e.g. `Susanna Clarke`, not `Clarke, Susanna`).
+- **Note**: always write one short why-note — why I want it, why I'm reading it, or what stuck after finishing. One line, in the existing `note` field only.
+- Never invent a rating, star count, or finished date.
+
+## Examples
+
+```json
+// ✅ GOOD — new book on Want with a why-note
+{ "title": "Piranesi", "author": "Susanna Clarke", "note": "A house of tides. Waiting for a quiet weekend.", "shelf": "want" }
+
+// ✅ GOOD — moved to Reading when I asked
+{ "title": "The Left Hand of Darkness", "author": "Ursula K. Le Guin", "note": "Halfway through the journey across the ice.", "shelf": "reading" }
+
+// ❌ BAD — extra fields
+{ "title": "Klara and the Sun", "author": "Kazuo Ishiguro", "rating": 5, "finishedDate": "2026-03-01" }
+
+// ❌ BAD — missing why-note
+{ "title": "Project Hail Mary", "author": "Andy Weir", "note": "" }
+```

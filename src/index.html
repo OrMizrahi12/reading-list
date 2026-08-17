@@ -21,18 +21,33 @@
     <p class="eyebrow">On the nightstand</p>
     <h1>Reading list</h1>
     <p class="lede">Want, reading, finished — a private shelf, not a social feed.</p>
+    <label class="search" for="book-search">
+      <span class="visually-hidden">Search books</span>
+      <input type="search" id="book-search" class="search__input" placeholder="Search by title or author…" autocomplete="off" spellcheck="false">
+    </label>
+    <form id="add-book-form" class="add-book">
+      <input type="text" name="title" class="add-book__input add-book__title" placeholder="Title" required autocomplete="off">
+      <input type="text" name="author" class="add-book__input add-book__author" placeholder="Author" required autocomplete="off">
+      <input type="text" name="note" class="add-book__input add-book__note" placeholder="Note (optional)" autocomplete="off">
+      <select name="shelf" class="add-book__select" aria-label="Shelf">
+        <option value="want">Want</option>
+        <option value="reading">Reading</option>
+        <option value="finished">Finished</option>
+      </select>
+      <button type="submit" class="add-book__submit">Add</button>
+    </form>
   </header>
   <main>
     <section id="want">
-      <h2>Want</h2>
+      <h2>Want <span class="shelf-count" id="want-count"></span></h2>
       <ul id="want-list"></ul>
     </section>
     <section id="reading">
-      <h2>Reading</h2>
+      <h2>Reading <span class="shelf-count" id="reading-count"></span></h2>
       <ul id="reading-list"></ul>
     </section>
     <section id="finished">
-      <h2>Finished</h2>
+      <h2>Finished <span class="shelf-count" id="finished-count"></span></h2>
       <ul id="finished-list"></ul>
     </section>
   </main>
